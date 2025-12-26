@@ -1,4 +1,4 @@
-from typing import Optional
+from typing import Optional, Union
 import random
 from time import time
 from enum import Enum
@@ -35,6 +35,33 @@ def input_action():
             print("Invalid")
 
 
+def set_color_by_value(x) -> str:
+    color_code: Union[int, None]
+
+    if x == None:
+        color_code = None
+    elif x == 2:
+        color_code = 37
+    elif x == 4:
+        color_code = 36
+    elif x == 8:
+        color_code = 35
+    elif x == 16:
+        color_code = 34
+    elif x == 32:
+        color_code = 33
+    elif x == 64:
+        color_code = 32
+    elif x == 128:
+        color_code = 31
+    elif x == 256:
+        color_code = 92
+    else:
+        color_code = None
+
+    return tui.set_foreground_color(color_code)
+
+
 def main():
     tui.save_screen()
     tui.erase_entire_screen()
@@ -44,7 +71,7 @@ def main():
     running = True
     while running:
         tui.cursor_to_home()
-        print(str(game))
+        print(game.to_string(set_color_by_value=set_color_by_value))
 
         while True:
             match input_action():

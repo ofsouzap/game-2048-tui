@@ -1,4 +1,4 @@
-from typing import List, Optional, Iterable
+from typing import List, Optional, Iterable, Callable, Union
 from dataclasses import dataclass
 from copy import deepcopy
 import random
@@ -140,7 +140,14 @@ class Game:
         self.place_random_new_block()
         self.place_random_new_block()
 
-    def __str__(self) -> str:
+    def __str__(self):
+        return self.to_string()
+
+    def to_string(
+        self,
+        *,
+        set_color_by_value: Optional[Callable[[Union[int, None]], str]] = None,
+    ) -> str:
         CELL_WIDTH = 6
         CELL_HEIGHT_PADDING = 1
 
@@ -163,7 +170,17 @@ class Game:
                     remaining_space = CELL_WIDTH - x_str_len
                     right_space = remaining_space // 2
                     left_space = remaining_space - right_space
-                    result = (" " * left_space) + x_str + (" " * right_space)
+
+                    result = ""
+                    result = result + (" " * left_space)
+
+                    if set_color_by_value is not None:
+                        result = result + set_color_by_value(x)
+                    result = result + x_str
+                    if set_color_by_value is not None:
+                        result = result + set_color_by_value(None)
+
+                    result = result + (" " * right_space)
                     return result
 
         for irow in range(self.game_size):
